@@ -193,7 +193,7 @@ export function DeveloperWidget({
           onClick={() => setPanelOpen((prev) => !prev)}
           aria-expanded={panelOpen}
           aria-label="Toggle About Developer information"
-          className="group relative w-12 h-12 rounded-full bg-slate-950 text-white shadow-lg hover:shadow-blue-500/35 border border-blue-500/50 flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+          className="group relative w-10 h-10 md:w-12 md:h-12 rounded-full bg-slate-950 text-white shadow-lg hover:shadow-blue-500/35 border border-blue-500/50 flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
         >
           <span
             aria-hidden="true"

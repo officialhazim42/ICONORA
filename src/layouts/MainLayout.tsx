@@ -49,7 +49,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
     }`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFB] dark:bg-[#090B10] text-slate-900 dark:text-slate-100 transition-colors duration-200 pb-14 md:pb-0">
+    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#FAFAFB] dark:bg-[#090B10] text-slate-900 dark:text-slate-100 transition-colors duration-200 pb-14 md:pb-0">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-600 focus:text-white focus:text-sm focus:font-medium"
@@ -58,7 +58,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
       </a>
 
       <header className="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-[#FAFAFB]/92 dark:bg-[#090B10]/92 backdrop-blur-md">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4 lg:gap-8">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 lg:gap-8">
           <Link
             to="/"
             className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:rounded-lg"
@@ -70,7 +70,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-6">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-3.5 lg:gap-6">
             <NavLink to="/icons" className={navLinkClass}>
               Icons
             </NavLink>
@@ -216,7 +216,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
         )}
       </header>
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1 min-w-0 w-full">
         {children}
       </main>
 
@@ -360,7 +360,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
       {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile bottom navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 h-14 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0D1018]/95 backdrop-blur-md grid grid-cols-5"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-30 min-h-[3.5rem] pb-[env(safe-area-inset-bottom)] border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0D1018]/95 backdrop-blur-md grid grid-cols-5"
       >
         <Link
           to="/icons"

@@ -2,11 +2,11 @@ import { useEffect } from 'react';
 
 export const SITE_SEO = {
   siteUrl: 'https://iconora.surge.sh',
-  siteName: 'Iconora',
+  siteName: 'ICONORA',
   tagline: 'Beautiful Icons. Limitless Creativity.',
-  defaultTitle: 'Iconora — Global Multi-Collection SVG Icon Discovery Platform',
+  defaultTitle: 'ICONORA – Beautiful Icons. Limitless Creativity.',
   defaultDescription:
-    'Search, preview, customize, and export 75,000+ open-source SVG icons across 21 collections including Lucide, Tabler, Heroicons, Phosphor, Material Symbols, and more.',
+    'Discover, customize and download beautiful SVG icons from multiple icon collections.',
   defaultImage: 'https://iconora.surge.sh/og-image.png',
   developerName: 'Hazim Bashir Faqeer',
   developerHandle: '@officialhazim42',
@@ -19,11 +19,21 @@ interface PageMetaInput {
   title: string;
   description: string;
   keywords?: string;
+  image?: string;
+  imageAlt?: string;
   canonicalPath?: string;
   breadcrumbs?: Array<{ name: string; path: string }>;
 }
 
-export function usePageMeta({ title, description, keywords, canonicalPath, breadcrumbs }: PageMetaInput) {
+export function usePageMeta({
+  title,
+  description,
+  keywords,
+  image,
+  imageAlt,
+  canonicalPath,
+  breadcrumbs,
+}: PageMetaInput) {
   useEffect(() => {
     document.title = title;
 
@@ -45,6 +55,8 @@ export function usePageMeta({ title, description, keywords, canonicalPath, bread
     const path = canonicalPath ?? window.location.pathname;
     const origin = SITE_SEO.siteUrl;
     const canonicalUrl = `${origin}${path === '/' ? '/' : path}`;
+    const resolvedImage = image || SITE_SEO.defaultImage;
+    const resolvedImageAlt = imageAlt || `${title}`;
 
     setMeta('meta[name="description"]', description, 'name', 'description');
     if (keywords) {
@@ -54,11 +66,14 @@ export function usePageMeta({ title, description, keywords, canonicalPath, bread
     setMeta('meta[property="og:description"]', description, 'property', 'og:description');
     setMeta('meta[property="og:site_name"]', SITE_SEO.siteName, 'property', 'og:site_name');
     setMeta('meta[property="og:url"]', canonicalUrl, 'property', 'og:url');
-    setMeta('meta[property="og:image"]', SITE_SEO.defaultImage, 'property', 'og:image');
+    setMeta('meta[property="og:image"]', resolvedImage, 'property', 'og:image');
+    setMeta('meta[property="og:image:secure_url"]', resolvedImage, 'property', 'og:image:secure_url');
+    setMeta('meta[property="og:image:type"]', 'image/png', 'property', 'og:image:type');
+    setMeta('meta[property="og:image:alt"]', resolvedImageAlt, 'property', 'og:image:alt');
     setMeta('meta[property="og:locale"]', 'en_US', 'property', 'og:locale');
     setMeta('meta[name="twitter:title"]', title, 'name', 'twitter:title');
     setMeta('meta[name="twitter:description"]', description, 'name', 'twitter:description');
-    setMeta('meta[name="twitter:image"]', SITE_SEO.defaultImage, 'name', 'twitter:image');
+    setMeta('meta[name="twitter:image"]', resolvedImage, 'name', 'twitter:image');
 
     let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!link) {
@@ -103,5 +118,5 @@ export function usePageMeta({ title, description, keywords, canonicalPath, bread
       '@context': 'https://schema.org',
       '@graph': graph,
     });
-  }, [title, description, canonicalPath, breadcrumbs]);
+  }, [title, description, keywords, image, imageAlt, canonicalPath, breadcrumbs]);
 }
