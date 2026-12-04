@@ -427,7 +427,7 @@ export function HomePage() {
         </div>
 
         <div className="grid lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-5 flex flex-col gap-4">
+          <div className="lg:col-span-5 flex flex-col gap-4 min-w-0">
             <div
               className={`flex-1 min-h-[260px] rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-center relative overflow-hidden ${
                 demoConfig.transparentBg
@@ -493,7 +493,7 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11151E] space-y-5">
+          <div className="lg:col-span-7 min-w-0 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11151E] space-y-5">
             <div className="grid sm:grid-cols-2 gap-5">
               <div>
                 <div className="flex justify-between text-xs mb-1.5">

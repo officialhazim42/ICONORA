@@ -49,7 +49,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
     }`;
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#FAFAFB] dark:bg-[#090B10] text-slate-900 dark:text-slate-100 transition-colors duration-200 pb-14 md:pb-0">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-[#FAFAFB] dark:bg-[#090B10] text-slate-900 dark:text-slate-100 transition-colors duration-200 pb-14 md:pb-0">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-600 focus:text-white focus:text-sm focus:font-medium"
@@ -70,7 +70,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-3.5 lg:gap-6">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-3 lg:gap-6">
             <NavLink to="/icons" className={navLinkClass}>
               Icons
             </NavLink>
@@ -121,7 +121,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors shrink-0"
+              className="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors shrink-0"
             >
               <Github className="w-4 h-4" />
             </a>

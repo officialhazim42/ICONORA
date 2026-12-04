@@ -30,7 +30,7 @@ export function CodeBlock({
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-100 overflow-hidden">
+    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-100 overflow-hidden min-w-0 w-full max-w-full">
       <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-800 bg-slate-900/80">
         <div className="flex items-center gap-2 text-xs text-slate-400 font-mono">
           <span>{title || language}</span>
@@ -45,7 +45,7 @@ export function CodeBlock({
           <span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
-      <pre className={`p-4 overflow-auto text-xs sm:text-[13px] leading-relaxed font-mono text-slate-200 ${maxHeightClass}`}>
+      <pre className={`p-4 overflow-auto max-w-full text-xs sm:text-[13px] leading-relaxed font-mono text-slate-200 ${maxHeightClass}`}>
         <code>{code}</code>
       </pre>
     </div>

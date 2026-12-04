@@ -50,7 +50,7 @@ export function GuidePage() {
       </div>
 
       <div className="mt-8 grid lg:grid-cols-12 gap-8 items-start">
-        <aside className="lg:col-span-3 lg:sticky lg:top-20">
+        <aside className="lg:col-span-3 lg:sticky lg:top-20 min-w-0 w-full">
           <div className="lg:hidden mb-4">
             <label htmlFor="doc-jump" className="block text-xs font-medium text-slate-500 mb-1.5">
               Jump to topic
@@ -90,7 +90,7 @@ export function GuidePage() {
           </nav>
         </aside>
 
-        <article className="lg:col-span-9 space-y-12 max-w-3xl">
+        <article className="lg:col-span-9 space-y-12 max-w-3xl min-w-0 w-full">
           <section id="getting-started" className="scroll-mt-24 space-y-3">
             <h2 className="text-2xl font-bold">01. Getting Started</h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
