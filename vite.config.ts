@@ -25,9 +25,33 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          // Generate Surge.sh SPA fallback (200.html) from the built index.html
+          const builtIndex = path.join(distDir, 'index.html');
+          const spaFallback = path.join(distDir, '200.html');
+          if (fs.existsSync(builtIndex)) {
+            fs.copyFileSync(builtIndex, spaFallback);
+          }
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/react-router')) {
+              return 'react-vendor';
+            }
+            if (id.includes('node_modules/lucide-react') || id.includes('node_modules/motion')) {
+              return 'ui-vendor';
+            }
+            if (id.includes('node_modules/jszip')) {
+              return 'zip-vendor';
+            }
+            return undefined;
+          },
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

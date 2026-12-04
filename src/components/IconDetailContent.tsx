@@ -36,6 +36,7 @@ import {
 import { useLibrary } from '../context/LibraryContext';
 import { IconRenderer } from './IconRenderer';
 import { CodeBlock } from './CodeBlock';
+import { ShareButton } from './ShareButton';
 
 interface IconDetailContentProps {
   icon: IconRecord;
@@ -203,6 +204,12 @@ export function IconDetailContent({
             <Sliders className="w-3.5 h-3.5" />
             <span>Studio</span>
           </Link>
+
+          <ShareButton
+            title={`${icon.name} (${collectionInfo?.name || icon.collectionId}) — Iconora`}
+            description={`Customize, copy SVG/React/HTML/CSS, or export PNG for "${icon.name}" on Iconora.`}
+            path={`/icons/${encodeURIComponent(icon.collectionId)}/${encodeURIComponent(icon.name)}`}
+          />
         </div>
       </div>
 

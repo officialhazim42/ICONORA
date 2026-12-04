@@ -20,6 +20,7 @@ import { IconoraLogo } from '../components/IconoraLogo';
 import { DeveloperWidget } from '../components/DeveloperWidget';
 import { GlobalSearchModal } from '../components/GlobalSearchModal';
 import { CollectionPickerModal } from '../components/CollectionPickerModal';
+import { ShareButton } from '../components/ShareButton';
 
 export function MainLayout({ children }: { children: React.ReactNode }) {
   const { resolvedTheme, toggleTheme } = useTheme();
@@ -124,6 +125,8 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
             >
               <Github className="w-4 h-4" />
             </a>
+
+            <ShareButton compact />
 
             <button
               type="button"
@@ -296,7 +299,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
             <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
               <li>
                 <a
-                  href="https://haxim.vercel.app/"
+                  href="https://officialhazim42.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-slate-900 dark:hover:text-white"

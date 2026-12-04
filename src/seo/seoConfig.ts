@@ -1,14 +1,16 @@
 import { useEffect } from 'react';
 
 export const SITE_SEO = {
+  siteUrl: 'https://iconora.surge.sh',
   siteName: 'Iconora',
   tagline: 'Beautiful Icons. Limitless Creativity.',
   defaultTitle: 'Iconora — Global Multi-Collection SVG Icon Discovery Platform',
   defaultDescription:
     'Search, preview, customize, and export 75,000+ open-source SVG icons across 21 collections including Lucide, Tabler, Heroicons, Phosphor, Material Symbols, and more.',
+  defaultImage: 'https://iconora.surge.sh/og-image.png',
   developerName: 'Hazim Bashir Faqeer',
   developerHandle: '@officialhazim42',
-  developerPortfolio: 'https://haxim.vercel.app/',
+  developerPortfolio: 'https://officialhazim42.vercel.app/',
   developerGithub: 'https://github.com/officialhazim42',
   twitterCard: 'summary_large_image',
 };
@@ -16,11 +18,12 @@ export const SITE_SEO = {
 interface PageMetaInput {
   title: string;
   description: string;
+  keywords?: string;
   canonicalPath?: string;
   breadcrumbs?: Array<{ name: string; path: string }>;
 }
 
-export function usePageMeta({ title, description, canonicalPath, breadcrumbs }: PageMetaInput) {
+export function usePageMeta({ title, description, keywords, canonicalPath, breadcrumbs }: PageMetaInput) {
   useEffect(() => {
     document.title = title;
 
@@ -39,16 +42,23 @@ export function usePageMeta({ title, description, canonicalPath, breadcrumbs }: 
       el.setAttribute('content', content);
     };
 
+    const path = canonicalPath ?? window.location.pathname;
+    const origin = SITE_SEO.siteUrl;
+    const canonicalUrl = `${origin}${path === '/' ? '/' : path}`;
+
     setMeta('meta[name="description"]', description, 'name', 'description');
+    if (keywords) {
+      setMeta('meta[name="keywords"]', keywords, 'name', 'keywords');
+    }
     setMeta('meta[property="og:title"]', title, 'property', 'og:title');
     setMeta('meta[property="og:description"]', description, 'property', 'og:description');
     setMeta('meta[property="og:site_name"]', SITE_SEO.siteName, 'property', 'og:site_name');
+    setMeta('meta[property="og:url"]', canonicalUrl, 'property', 'og:url');
+    setMeta('meta[property="og:image"]', SITE_SEO.defaultImage, 'property', 'og:image');
+    setMeta('meta[property="og:locale"]', 'en_US', 'property', 'og:locale');
     setMeta('meta[name="twitter:title"]', title, 'name', 'twitter:title');
     setMeta('meta[name="twitter:description"]', description, 'name', 'twitter:description');
-
-    const path = canonicalPath ?? window.location.pathname;
-    const origin = window.location.origin;
-    const canonicalUrl = `${origin}${path}`;
+    setMeta('meta[name="twitter:image"]', SITE_SEO.defaultImage, 'name', 'twitter:image');
 
     let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!link) {

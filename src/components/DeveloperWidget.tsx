@@ -139,7 +139,7 @@ export function DeveloperWidget({
 
             <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
               <a
-                href="https://haxim.vercel.app/"
+                href="https://officialhazim42.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors text-slate-700 dark:text-slate-200 whitespace-nowrap"
@@ -322,7 +322,7 @@ export function DeveloperWidget({
                 </h3>
                 <div className="grid sm:grid-cols-2 gap-3 text-sm">
                   <a
-                    href="https://haxim.vercel.app/"
+                    href="https://officialhazim42.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
