@@ -1,0 +1,6 @@
+{
+  "name": "Iconora",
+  "description": "Beautiful Icons. Limitless Creativity. Open-source SVG icon library and customization platform for developers and designers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

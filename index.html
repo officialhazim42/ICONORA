@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iconora — Global Multi-Collection SVG Icon Discovery Platform</title>
+    <meta
+      name="description"
+      content="Search, preview, customize, and export 75,000+ open-source SVG icons across 21 collections including Lucide, Tabler, Heroicons, Phosphor, Material Symbols, and more."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Iconora" />
+    <meta property="og:title" content="Iconora — Global Multi-Collection SVG Icon Discovery Platform" />
+    <meta
+      property="og:description"
+      content="Search, preview, customize, and export 75,000+ open-source SVG icons across 21 collections including Lucide, Tabler, Heroicons, Phosphor, Material Symbols, and more."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Iconora — Global Multi-Collection SVG Icon Discovery Platform" />
+    <meta
+      name="twitter:description"
+      content="Search, preview, customize, and export 75,000+ open-source SVG icons across 21 collections including Lucide, Tabler, Heroicons, Phosphor, Material Symbols, and more."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Iconora",
+            "url": "/",
+            "logo": "/favicon.svg",
+            "founder": {
+              "@type": "Person",
+              "name": "Hazim Bashir Faqeer",
+              "url": "https://haxim.vercel.app/",
+              "sameAs": [
+                "https://github.com/officialhazim42",
+                "https://instagram.com/officialhazim42"
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "name": "Iconora",
+            "url": "/",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "/icons?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Iconora",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "All",
+            "description": "Free open-source SVG icon discovery, customization, and multi-format export platform uniting 21 verified icon collections.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Hazim Bashir Faqeer",
+              "url": "https://haxim.vercel.app/"
+            }
+          }
+        ]
+      }
+    </script>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('iconora-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || ((!stored || stored === 'system') && prefersDark);
+          if (isDark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#FAFAFB] text-slate-900 dark:bg-[#090B10] dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
