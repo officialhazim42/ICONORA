@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   BookOpen,
   Compass,
+  Download,
   FolderHeart,
   Github,
   Grid,
@@ -21,12 +22,16 @@ import { DeveloperWidget } from '../components/DeveloperWidget';
 import { GlobalSearchModal } from '../components/GlobalSearchModal';
 import { CollectionPickerModal } from '../components/CollectionPickerModal';
 import { ShareButton } from '../components/ShareButton';
+import { InstallAppModal } from '../components/InstallAppModal';
+import { usePwaInstall } from '../pwa/usePwaInstall';
 
 export function MainLayout({ children }: { children: React.ReactNode }) {
   const { resolvedTheme, toggleTheme } = useTheme();
   const { favorites, personalCollections, registry, setSearchModalOpen } = useLibrary();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [devModalOpen, setDevModalOpen] = useState(false);
+  const [installModalOpen, setInstallModalOpen] = useState(false);
+  const { canShowInstall, hasNativePrompt, platform, triggerInstall } = usePwaInstall();
   const location = useLocation();
 
   useEffect(() => {
@@ -126,6 +131,18 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
               <Github className="w-4 h-4" />
             </a>
 
+            {canShowInstall && (
+              <button
+                type="button"
+                onClick={() => setInstallModalOpen(true)}
+                aria-label="Install Iconora app"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span className="hidden lg:inline">Install App</span>
+              </button>
+            )}
+
             <ShareButton compact />
 
             <button
@@ -211,6 +228,19 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                 <Github className="w-4 h-4" />
                 <span>GitHub</span>
               </a>
+              {canShowInstall && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setInstallModalOpen(true);
+                  }}
+                  className="col-span-2 px-3 py-2.5 rounded-lg text-sm font-semibold bg-blue-600 text-white flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Install Iconora App</span>
+                </button>
+              )}
             </nav>
           </div>
         )}
@@ -418,6 +448,13 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
 
       <GlobalSearchModal />
       <CollectionPickerModal />
+      <InstallAppModal
+        open={installModalOpen}
+        onClose={() => setInstallModalOpen(false)}
+        hasNativePrompt={hasNativePrompt}
+        platform={platform}
+        onInstall={triggerInstall}
+      />
       <DeveloperWidget
         externalModalOpen={devModalOpen}
         onExternalModalClose={() => setDevModalOpen(false)}
