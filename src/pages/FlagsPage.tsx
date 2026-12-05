@@ -135,18 +135,32 @@ export function FlagsPage() {
     const q = debouncedQuery.trim().toLowerCase();
     const terms = q ? q.split(/\s+/).filter(Boolean) : [];
 
-    return meta.flags.filter((f) => {
-      const isCountry = f.type === 'sovereign' || f.type === 'observer';
-      if (scope === 'countries' && !isCountry) return false;
-      if (scope === 'regional' && isCountry) return false;
-      if (scope === 'regional' && specialCat !== 'All' && f.category !== specialCat) return false;
-      if (continent !== 'All' && f.continent !== continent) return false;
-      if (letter !== 'All' && !f.name.toUpperCase().startsWith(letter)) return false;
+    const scored: Array<{ flag: FlagEntry; score: number }> = [];
 
-      if (terms.length === 0) return true;
+    for (const f of meta.flags) {
+      const isCountry = f.type === 'sovereign' || f.type === 'observer';
+      if (scope === 'countries' && !isCountry) continue;
+      if (scope === 'regional' && isCountry) continue;
+      if (scope === 'regional' && specialCat !== 'All' && f.category !== specialCat) continue;
+      if (continent !== 'All' && f.continent !== continent) continue;
+      if (letter !== 'All' && !f.name.toUpperCase().startsWith(letter)) continue;
+
+      if (terms.length === 0) {
+        scored.push({ flag: f, score: 0 });
+        continue;
+      }
+
+      const nameLower = f.name.toLowerCase();
+      const kwLower = f.keywords.map((k) => k.toLowerCase());
+      const idMatch =
+        f.customId?.toLowerCase() === q ||
+        f.isoAlpha2?.toLowerCase() === q ||
+        f.isoAlpha3?.toLowerCase() === q ||
+        f.iconName.toLowerCase() === q;
 
       const haystack = [
         f.name,
+        f.customId || '',
         f.isoAlpha2 || '',
         f.isoAlpha3 || '',
         f.numericCode || '',
@@ -158,8 +172,29 @@ export function FlagsPage() {
         .join(' ')
         .toLowerCase();
 
-      return terms.every((t) => fuzzyMatch(haystack, t));
-    });
+      if (!terms.every((t) => fuzzyMatch(haystack, t))) continue;
+
+      let score = 0;
+      if (idMatch) {
+        score = 10000; // Priority 1: Exact identifier match (e.g. KMR, IN, USA)
+      } else if (nameLower === q) {
+        score = 5000; // Priority 2: Exact flag name match
+      } else if (kwLower.some((k) => k === q)) {
+        score = 2000; // Priority 3: Exact keyword match (e.g. AJK, Kashmir, Azad Kashmir)
+      } else if (terms.every((t) => haystack.includes(t))) {
+        score = 500; // Priority 4: Alias and partial keyword match
+      } else {
+        score = 100; // Priority 5: Fuzzy search
+      }
+
+      scored.push({ flag: f, score });
+    }
+
+    if (terms.length > 0) {
+      scored.sort((a, b) => b.score - a.score || a.flag.name.localeCompare(b.flag.name));
+    }
+
+    return scored.map((s) => s.flag);
   }, [meta, scope, specialCat, continent, letter, debouncedQuery]);
 
   const getSvgData = (flag: FlagEntry): IconSvgData | null => {
@@ -417,6 +452,10 @@ export function FlagsPage() {
                         <span>
                           {flag.isoAlpha2} · {flag.isoAlpha3}
                         </span>
+                      ) : flag.customId ? (
+                        <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold">
+                          {flag.customId} · Regional
+                        </span>
                       ) : (
                         <span className="px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
                           {isRegional ? 'Regional' : flag.type}
@@ -622,11 +661,23 @@ export function FlagsPage() {
                         )}
                       </div>
                     ) : (
-                      <div className="col-span-2 p-3 rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/70 dark:bg-blue-950/30 text-xs text-blue-800 dark:text-blue-200">
-                        Regional / Special Flag — intentionally not assigned a sovereign ISO 3166-1
-                        country code.
-                        {selectedFlag.countryAssociation &&
-                          ` Associated region: ${selectedFlag.countryAssociation}.`}
+                      <div className="col-span-2 p-3 rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/70 dark:bg-blue-950/30 text-xs text-blue-800 dark:text-blue-200 space-y-1">
+                        <div>
+                          Regional / Special Flag — intentionally not assigned a sovereign ISO
+                          3166-1 country code.
+                        </div>
+                        <div className="flex flex-wrap gap-3 font-mono text-[11px]">
+                          {selectedFlag.customId && (
+                            <span>
+                              Custom Identifier: <strong>{selectedFlag.customId}</strong>
+                            </span>
+                          )}
+                          {selectedFlag.countryAssociation && (
+                            <span>
+                              Association: <strong>{selectedFlag.countryAssociation}</strong>
+                            </span>
+                          )}
+                        </div>
                       </div>
                     )}
                   </div>

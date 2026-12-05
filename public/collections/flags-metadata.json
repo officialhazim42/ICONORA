@@ -1,9 +1,9 @@
 {
-  "totalFlags": 238,
-  "sovereignCount": 195,
+  "totalFlags": 237,
+  "sovereignCount": 194,
   "specialCount": 43,
   "continentCounts": {
-    "Asia": 52,
+    "Asia": 51,
     "Europe": 59,
     "Africa": 54,
     "North America": 32,
@@ -1880,31 +1880,6 @@
         "europe",
         "dublin",
         "eire"
-      ],
-      "format": "svg",
-      "attribution": "Circle Flags (MIT License)",
-      "licenseSpdx": "MIT"
-    },
-    {
-      "id": "il",
-      "collectionId": "circle-flags",
-      "iconName": "il",
-      "name": "Israel",
-      "type": "sovereign",
-      "category": "Country Flags",
-      "isoAlpha2": "IL",
-      "isoAlpha3": "ISR",
-      "numericCode": "376",
-      "continent": "Asia",
-      "keywords": [
-        "israel",
-        "IL",
-        "ISR",
-        "376",
-        "asia",
-        "isreal",
-        "jerusalem",
-        "tel aviv"
       ],
       "format": "svg",
       "attribution": "Circle Flags (MIT License)",
@@ -4530,6 +4505,7 @@
     },
     {
       "id": "kashmir",
+      "customId": "KMR",
       "collectionId": "circle-flags",
       "iconName": "kashmir",
       "name": "Kashmir Flag (KMR)",

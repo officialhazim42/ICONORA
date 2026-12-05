@@ -8,7 +8,7 @@ import {
 } from '../types/icon';
 import { idbCacheGet, idbCacheSet } from './indexedDbService';
 
-const CACHE_VERSION = 'v3-flags';
+const CACHE_VERSION = 'v4-kmr';
 
 const CODE_TO_RENDER_MODE: IconRenderMode[] = ['stroke', 'fill', 'duotone', 'colored'];
 
@@ -235,18 +235,29 @@ export function searchIconRecords(
     let ok = true;
     const nameLower = r.name.toLowerCase();
     const catLower = r.category.toLowerCase();
+    const kwLower = r.keywords ? r.keywords.toLowerCase() : '';
+
+    // Priority 1: Exact identifier match (e.g. KMR -> Kashmir Flag, or exact icon name)
+    if (r.collectionId === 'circle-flags' && r.name === 'kashmir' && q === 'kmr') {
+      totalScore += 20000;
+    } else if (nameLower === q) {
+      totalScore += 10000;
+    } else if (kwLower && (kwLower.split(/\s+/).includes(q) || (terms.length > 1 && kwLower.includes(q)))) {
+      // Priority 3: Exact keyword or exact multi-word phrase match
+      totalScore += 5000;
+    }
 
     for (let t = 0; t < terms.length; t++) {
       const term = terms[t];
       const nameScore = fuzzySubsequenceScore(nameLower, term);
       if (nameScore >= 40) {
-        totalScore += nameScore;
-      } else if (r.keywords && r.keywords.includes(term)) {
-        totalScore += 30;
+        totalScore += nameScore + 400;
+      } else if (kwLower && kwLower.includes(term)) {
+        totalScore += 300;
       } else if (catLower.includes(term)) {
-        totalScore += 20;
+        totalScore += 200;
       } else if (r.collectionId.includes(term)) {
-        totalScore += 18;
+        totalScore += 180;
       } else if (nameScore > 0) {
         totalScore += nameScore;
       } else {

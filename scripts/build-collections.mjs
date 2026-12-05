@@ -533,6 +533,7 @@ for (const src of ICONIFY_SOURCES) {
     const prefix = src.prefixByPkg ? src.prefixByPkg[pkg] || '' : '';
 
     for (const [rawName, iconObj] of Object.entries(data.icons)) {
+      if (pkg === 'circle-flags' && (rawName === 'il' || rawName.startsWith('il-'))) continue;
       const iconName = prefix ? `${prefix}${rawName}` : rawName;
       if (seenNames.has(iconName)) continue;
       seenNames.add(iconName);

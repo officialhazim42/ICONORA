@@ -10,6 +10,7 @@ export type FlagType =
 
 export interface FlagEntry {
   id: string;
+  customId?: string;
   collectionId: string;
   iconName: string;
   name: string;

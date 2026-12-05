@@ -105,7 +105,6 @@ const COUNTRIES = [
   ['ir', 'IRN', '364', 'Iran', 'Asia', ['tehran', 'persia']],
   ['iq', 'IRQ', '368', 'Iraq', 'Asia', ['baghdad']],
   ['ie', 'IRL', '372', 'Ireland', 'Europe', ['dublin', 'eire']],
-  ['il', 'ISR', '376', 'Israel', 'Asia', ['isreal', 'jerusalem', 'tel aviv'], 'sovereign'],
   ['it', 'ITA', '380', 'Italy', 'Europe', ['italia', 'rome']],
   ['jm', 'JAM', '388', 'Jamaica', 'North America', ['kingston']],
   ['jp', 'JPN', '392', 'Japan', 'Asia', ['nippon', 'tokyo']],
@@ -226,6 +225,7 @@ const SPECIAL_FLAGS = [
   // Custom Regional Flag: Kashmir Flag (KMR) — NO ISO country code
   {
     id: 'kashmir',
+    customId: 'KMR',
     iconName: 'kashmir',
     name: 'Kashmir Flag (KMR)',
     type: 'regional',
@@ -314,8 +314,12 @@ const SPECIAL_FLAGS = [
   { id: 'earth', iconName: 'earth', name: 'Earth Flag', type: 'organization', category: 'International Organization Flags', countryAssociation: 'Global', continent: 'Global', keywords: ['earth', 'planet', 'global', 'world'] },
 ];
 
-// 1. Load & update circle-flags.json with Kashmir Flag (KMR)
+// 1. Load & update circle-flags.json with Kashmir Flag (KMR) and remove excluded entries
 const circleFlags = JSON.parse(fs.readFileSync(CIRCLE_FLAGS_PATH, 'utf8'));
+delete circleFlags['il'];
+for (const key of Object.keys(circleFlags)) {
+  if (key.startsWith('il-')) delete circleFlags[key];
+}
 circleFlags['kashmir'] = [KASHMIR_SVG_BODY, 600, 400];
 fs.writeFileSync(CIRCLE_FLAGS_PATH, JSON.stringify(circleFlags));
 
@@ -363,6 +367,7 @@ for (const sp of SPECIAL_FLAGS) {
   }
   structuredFlags.push({
     id: sp.id,
+    ...(sp.customId ? { customId: sp.customId } : {}),
     collectionId: 'circle-flags',
     iconName: sp.iconName,
     name: sp.name,
@@ -403,6 +408,11 @@ const searchIndex = JSON.parse(fs.readFileSync(SEARCH_INDEX_PATH, 'utf8'));
 const cfColIdx = searchIndex.collections.indexOf('circle-flags');
 const flagsCatIdx = searchIndex.categories.indexOf('Flags');
 const coloredStyleIdx = searchIndex.styles.indexOf('Colored');
+
+// Remove any excluded (il / il-*) entries from searchIndex
+searchIndex.items = searchIndex.items.filter(
+  (item) => !(item[0] === cfColIdx && (item[1] === 'il' || String(item[1]).startsWith('il-')))
+);
 
 const flagByIconName = new Map();
 for (const f of structuredFlags) {
