@@ -8,7 +8,7 @@ import {
 } from '../types/icon';
 import { idbCacheGet, idbCacheSet } from './indexedDbService';
 
-const CACHE_VERSION = 'v2-75k';
+const CACHE_VERSION = 'v3-flags';
 
 const CODE_TO_RENDER_MODE: IconRenderMode[] = ['stroke', 'fill', 'duotone', 'colored'];
 

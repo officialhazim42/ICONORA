@@ -19,6 +19,9 @@ const IconDetailPage = lazy(() =>
 const CollectionsPage = lazy(() =>
   import('./pages/CollectionsPage').then((m) => ({ default: m.CollectionsPage }))
 );
+const FlagsPage = lazy(() =>
+  import('./pages/FlagsPage').then((m) => ({ default: m.FlagsPage }))
+);
 const PlaygroundPage = lazy(() =>
   import('./pages/PlaygroundPage').then((m) => ({ default: m.PlaygroundPage }))
 );
@@ -102,6 +105,7 @@ export default function App() {
                 <Route path="/icons/:collection/*" element={<IconDetailPage />} />
                 <Route path="/icons/:name" element={<LegacyIconRedirect />} />
                 <Route path="/collections" element={<CollectionsPage />} />
+                <Route path="/flags" element={<FlagsPage />} />
                 <Route path="/playground" element={<PlaygroundPage />} />
                 <Route path="/my-collections" element={<MyCollectionsPage />} />
                 <Route path="/favorites" element={<Navigate to="/my-collections" replace />} />

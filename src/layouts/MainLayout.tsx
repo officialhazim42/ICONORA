@@ -82,6 +82,9 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
             <NavLink to="/collections" className={navLinkClass}>
               Collections
             </NavLink>
+            <NavLink to="/flags" className={navLinkClass}>
+              Flags
+            </NavLink>
             <NavLink to="/playground" className={navLinkClass}>
               Studio
             </NavLink>
@@ -186,6 +189,12 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                 Collections ({registry?.collections.length || 21})
               </Link>
               <Link
+                to="/flags"
+                className="px-3 py-2.5 rounded-lg text-sm font-medium bg-slate-50 dark:bg-slate-900/70"
+              >
+                Global Flags
+              </Link>
+              <Link
                 to="/playground"
                 className="px-3 py-2.5 rounded-lg text-sm font-medium bg-slate-50 dark:bg-slate-900/70"
               >
@@ -281,6 +290,11 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
               <li>
                 <Link to="/collections" className="hover:text-slate-900 dark:hover:text-white">
                   All Collections
+                </Link>
+              </li>
+              <li>
+                <Link to="/flags" className="hover:text-slate-900 dark:hover:text-white">
+                  Global Flags
                 </Link>
               </li>
               <li>
